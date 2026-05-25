@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffaf7;
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop') center/cover;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:white;
+    padding:20px;
+    animation:fade 2s;
+}
+
+.hero-content h3{
+    font-size:24px;
+    letter-spacing:3px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin:20px 0;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+.hero-content button{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#d4a373;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-content button:hover{
+    background:#b5835a;
+    transform:scale(1.05);
+}
+
+.foto{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-top:20px;
+    border:5px solid white;
+}
+
+/* CONTENT */
+
+.content{
+    display:none;
+    padding:70px 20px;
+    text-align:center;
+    animation:fade 1s;
+}
+
+.content h2{
+    color:#b5835a;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+.content p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:50px;
+}
+
+.gallery img{
+    width:300px;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.gallery img:hover{
+    transform:translateY(-10px);
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    max-width:550px;
+    margin:35px auto;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#b5835a;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.time{
+    background:#d4a373;
+    color:white;
+    width:90px;
+    padding:20px;
+    border-radius:20px;
+}
+
+.time span{
+    font-size:32px;
+    font-weight:bold;
+    display:block;
+}
+
+/* MAPS */
+
+.maps{
+    margin-top:40px;
+}
+
+.maps a{
+    text-decoration:none;
+    background:#b5835a;
+    color:white;
+    padding:15px 30px;
+    border-radius:35px;
+    display:inline-block;
+    transition:0.3s;
+    font-size:18px;
+}
+
+.maps a:hover{
+    background:#8d6745;
+    transform:scale(1.05);
+}
+
+/* UCAPAN */
+
+.ucapan{
+    margin-top:70px;
+}
+
+.ucapan input,
+.ucapan textarea{
+    width:100%;
+    max-width:550px;
+    padding:15px;
+    margin:10px auto;
+    display:block;
+    border-radius:15px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+.ucapan textarea{
+    height:120px;
+    resize:none;
+}
+
+.ucapan button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:#d4a373;
+    color:white;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.hasil{
+    margin-top:30px;
+}
+
+.item{
+    background:white;
+    max-width:550px;
+    margin:15px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:80px;
+    padding:40px 20px;
+    background:#d4a373;
+    color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content h3{
+        font-size:20px;
+    }
+
+    .foto{
+        width:140px;
+        height:140px;
+    }
+
+    .gallery img{
+        width:100%;
+    }
+
+    .time{
+        width:80px;
+    }
+
+    .content h2{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h3>THE WEDDING OF</h3>
+
+<img 
+src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=800&auto=format&fit=crop" 
+class="foto">
+
+<h1>Rama & Sinta</h1>
+
+<p>Minggu, 20 Desember 2026</p>
+
+<button onclick="bukaUndangan()">
+Buka Undangan
+</button>
+
+</div>
+
+</section>
+
+<!-- CONTENT -->
+<section class="content" id="content">
+
+<h2>Assalamu’alaikum Wr. Wb.</h2>
+
+<p>
+Dengan memohon rahmat dan ridho Allah SWT,
+kami mengundang Bapak/Ibu/Saudara/i
+untuk hadir dalam acara pernikahan kami.
+</p>
+
+<!-- GALERI -->
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=900&auto=format&fit=crop">
+
+</div>
+
+<!-- AKAD -->
+<div class="card">
+
+<h3>Akad Nikah</h3>
+
+<p>Minggu, 20 Desember 2026</p>
+<p>08.00 WIB</p>
+<p>Gedung Pernikahan Bahagia</p>
+
+</div>
+
+<!-- RESEPSI -->
+<div class="card">
+
+<h3>Resepsi</h3>
+
+<p>Minggu, 20 Desember 2026</p>
+<p>11.00 WIB - Selesai</p>
+<p>Gedung Pernikahan Bahagia</p>
+
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown">
+
+<div class="time">
+<span id="hari">0</span>
+Hari
+</div>
+
+<div class="time">
+<span id="jam">0</span>
+Jam
+</div>
+
+<div class="time">
+<span id="menit">0</span>
+Menit
+</div>
+
+<div class="time">
+<span id="detik">0</span>
+Detik
+</div>
+
+</div>
+
+<!-- GOOGLE MAPS -->
+<div class="maps">
+
+<a 
+href="https://www.google.com/maps/place/Masjid+Istiqlal+Jakarta/@-6.170166,106.83139,17z" 
+target="_blank">
+
+📍 Buka Lokasi Acara
+
+</a>
+
+</div>
+
+<!-- UCAPAN -->
+<div class="ucapan">
+
+<h2>Ucapan & Doa</h2>
+
+<input type="text" id="nama" placeholder="Nama Anda">
+
+<textarea id="pesan" placeholder="Tulis ucapan..."></textarea>
+
+<button onclick="kirimUcapan()">
+Kirim Ucapan
+</button>
+
+<div class="hasil" id="hasil"></div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+
+<h2>Terima Kasih</h2>
+
+<p>
+Merupakan suatu kehormatan dan kebahagiaan bagi kami
+apabila Bapak/Ibu/Saudara/i berkenan hadir.
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+/* BUKA UNDANGAN */
+
+function bukaUndangan(){
+
+    document.getElementById("content").style.display = "block";
+
+    document.getElementById("musik").play();
+
+    window.scrollTo({
+        top:window.innerHeight,
+        behavior:"smooth"
+    });
+
+}
+
+/* COUNTDOWN */
+
+const target = new Date("Dec 20, 2026 08:00:00").getTime();
+
+setInterval(function(){
+
+    const sekarang = new Date().getTime();
+
+    const jarak = target - sekarang;
+
+    const hari = Math.floor(jarak / (1000 * 60 * 60 * 24));
+
+    const jam = Math.floor(
+        (jarak % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+
+    const menit = Math.floor(
+        (jarak % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    const detik = Math.floor(
+        (jarak % (1000 * 60))
+        / 1000
+    );
+
+    document.getElementById("hari").innerHTML = hari;
+    document.getElementById("jam").innerHTML = jam;
+    document.getElementById("menit").innerHTML = menit;
+    document.getElementById("detik").innerHTML = detik;
+
+},1000);
+
+/* UCAPAN */
+
+function kirimUcapan(){
+
+    const nama = document.getElementById("nama").value;
+
+    const pesan = document.getElementById("pesan").value;
+
+    if(nama === "" || pesan === ""){
+
+        alert("Isi nama dan ucapan terlebih dahulu");
+
+        return;
+    }
+
+    const hasil = document.getElementById("hasil");
+
+    hasil.innerHTML += `
+
+    <div class="item">
+
+        <h3>${nama}</h3>
+
+        <p>${pesan}</p>
+
+    </div>
+
+    `;
+
+    document.getElementById("nama").value = "";
+
+    document.getElementById("pesan").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
